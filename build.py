@@ -134,7 +134,9 @@ FOOT = f"""</main>
     <button class="btn btn-outline" data-consent="no">Refuser</button>
   </div>
 </div>
+<script>window.TEMPLUS={{telFr:"{TEL_FR}",telFrTxt:"{TEL_FR_TXT}",telLu:"{TEL_LU}",telLuTxt:"{TEL_LU_TXT}",whatsapp:"{WHATSAPP}"}};</script>
 <script src="/assets/main.js" defer></script>
+<script src="/assets/chat.js" defer></script>
 </body>
 </html>
 """
@@ -168,7 +170,7 @@ def main():
         html = html.replace('href="/"', 'href="./"').replace('href="/#', 'href="./#')
         html = re.sub(r'(href|src|action)="/(?!/)', r'\1="', html)
         # Version des fichiers : force le rechargement après chaque mise à jour (cache navigateur)
-        for f in ("style.css", "main.js"):
+        for f in ("style.css", "main.js", "chat.js"):
             v = hashlib.md5((ROOT / "assets" / f).read_bytes()).hexdigest()[:8]
             html = html.replace(f'assets/{f}"', f'assets/{f}?v={v}"')
         (DIST / name).write_text(html, encoding="utf-8")
