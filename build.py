@@ -40,10 +40,7 @@ I = {  # icônes (traits, 24x24)
  "menu":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
 }
 
-LOGO = ('<svg viewBox="0 0 220 56" role="img" aria-label="Templus"><g transform="translate(4 6)">'
-        '<rect x="15" y="0" width="14" height="44" rx="5" fill="#F4C651"/><rect x="0" y="15" width="44" height="14" rx="5" fill="#F4C651"/>'
-        '<rect x="15" y="15" width="14" height="14" fill="#E9AE1F"/></g>'
-        '<text x="58" y="38" font-family="Plus Jakarta Sans,Segoe UI,Arial,sans-serif" font-size="30" font-weight="800" fill="currentColor" letter-spacing="-0.5">Templus</text></svg>')
+LOGO = '<svg viewBox="0 0 150 58" role="img" aria-label="Templus, super assistant"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE066"/><stop offset="1" stop-color="#F2A532"/></linearGradient></defs><g><rect x="2" y="4" width="6" height="6" rx="1.2" fill="#F4C651"/><rect x="10" y="0" width="5" height="5" rx="1" fill="#F4C651"/><rect x="10" y="7" width="5" height="5" rx="1" fill="#F4C651" opacity=".8"/><path d="M24 8h14a14 14 0 0 1 14 14v6a14 14 0 0 1-14 14H28l-10 9 2-10.5A14 14 0 0 1 10 28v-6A14 14 0 0 1 24 8z" fill="url(#tg)"/></g><text x="30" y="35" font-family="Plus Jakarta Sans,Segoe UI,Arial,sans-serif" font-size="27" font-weight="800" fill="currentColor" letter-spacing="-0.6">Templus</text><text x="32" y="54" font-family="Plus Jakarta Sans,Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" fill="currentColor" opacity=".72">Super assistant</text></svg>'
 
 def head(title, desc, path, extra=""):
     return f"""<!doctype html>
@@ -59,6 +56,8 @@ def head(title, desc, path, extra=""):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="{SITE}/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#173B4E">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.bunny.net">
@@ -91,7 +90,7 @@ FOOT = f"""</main>
   <div class="foot-grid">
     <div>
       <a class="logo" href="/" aria-label="Templus">{LOGO}</a>
-      <p style="margin-top:14px">Votre conciergerie par SMS à Metz, Thionville et Luxembourg. Une demande, un SMS, on s'occupe du reste.</p>
+      <p style="margin-top:14px">Votre super assistant par SMS à Metz, Thionville et Luxembourg. Une demande, un SMS, on s'occupe du reste.</p>
       <div class="socials">
         <a href="https://www.facebook.com/Templus-Metz-109044794131904" aria-label="Facebook" rel="noopener" target="_blank">{I['fb']}</a>
         <a href="https://www.instagram.com/templus_conciergerie_par_sms/" aria-label="Instagram" rel="noopener" target="_blank">{I['ig']}</a>
