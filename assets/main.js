@@ -38,6 +38,16 @@ const GA_ID = "";
     els.forEach(el => el.classList.add("in"));
   }
 
+  // Vidéo : lecture seulement quand elle est visible (économise la batterie et les données)
+  document.querySelectorAll("video.promo").forEach(v => {
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { v.controls = true; return; }
+    if (!("IntersectionObserver" in window)) { v.play().catch(() => {}); return; }
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { v.play().catch(() => { v.controls = true; }); } else v.pause();
+    }), { threshold: .35 }).observe(v);
+  });
+
   // Année du pied de page
   document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
 
