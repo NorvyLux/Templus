@@ -164,7 +164,11 @@ def main():
         extra = ""
         if (SRC / (name + ".head")).exists():
             extra = render((SRC / (name + ".head")).read_text(encoding="utf-8"))
-        (DIST / name).write_text(head(title, desc, path, extra) + render(body) + FOOT, encoding="utf-8")
+        html = head(title, desc, path, extra) + render(body) + FOOT
+        # Chemins relatifs : le site marche sur templus.co comme sur GitHub Pages (sous-dossier)
+        html = html.replace('href="/"', 'href="./"').replace('href="/#', 'href="./#')
+        html = re.sub(r'(href|src|action)="/(?!/)', r'\1="', html)
+        (DIST / name).write_text(html, encoding="utf-8")
     for f in (SRC / "static").iterdir():
         shutil.copy(f, DIST / f.name)
     print("OK ->", DIST)
