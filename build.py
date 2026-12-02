@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Assemble les pages du site Templus (en-tête et pied communs) dans dist/."""
-import pathlib, shutil, re
+import pathlib, shutil, re, hashlib
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
@@ -167,6 +167,10 @@ def main():
         # Chemins relatifs : le site marche sur templus.co comme sur GitHub Pages (sous-dossier)
         html = html.replace('href="/"', 'href="./"').replace('href="/#', 'href="./#')
         html = re.sub(r'(href|src|action)="/(?!/)', r'\1="', html)
+        # Version des fichiers : force le rechargement après chaque mise à jour (cache navigateur)
+        for f in ("style.css", "main.js"):
+            v = hashlib.md5((ROOT / "assets" / f).read_bytes()).hexdigest()[:8]
+            html = html.replace(f'assets/{f}"', f'assets/{f}?v={v}"')
         (DIST / name).write_text(html, encoding="utf-8")
     for f in (SRC / "static").iterdir():
         shutil.copy(f, DIST / f.name)
