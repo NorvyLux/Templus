@@ -1,0 +1,21 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Templus",
+  "description": "Conciergerie par SMS à Metz, Thionville et Luxembourg.",
+  "url": "{{SITE}}/",
+  "email": "{{EMAIL}}",
+  "telephone": "{{TEL_FR}}",
+  "areaServed": ["Metz", "Thionville", "Luxembourg"],
+  "address": [
+    {"@type": "PostalAddress", "streetAddress": "33 rue de Jemmapes", "postalCode": "57100", "addressLocality": "Thionville", "addressCountry": "FR"},
+    {"@type": "PostalAddress", "streetAddress": "177 rue de Luxembourg", "postalCode": "L-8077", "addressLocality": "Bertrange", "addressCountry": "LU"}
+  ],
+  "sameAs": [
+    "https://www.facebook.com/Templus-Metz-109044794131904",
+    "https://www.instagram.com/templus_conciergerie_par_sms/",
+    "https://www.linkedin.com/company/templus-conciergerie/"
+  ]
+}
+</script>

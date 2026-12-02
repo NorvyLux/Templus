@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Assemble les pages du site Templus (en-tête et pied communs) dans dist/."""
+import pathlib, shutil, re
+
+ROOT = pathlib.Path(__file__).parent
+SRC = ROOT / "src"
+DIST = ROOT / "site"
+
+# ---------------------------------------------------------------- réglages
+SITE = "https://templus.co"
+TEL_FR = "+33749543210"; TEL_FR_TXT = "+33 7 49 54 32 10"
+TEL_LU = "+352691543212"; TEL_LU_TXT = "+352 691 543 212"
+WHATSAPP = "33749543210"          # numéro WhatsApp, sans le +
+EMAIL = "info@templus.co"
+SMS_BODY = "?body=Bonjour%20Templus%2C%20"
+# --------------------------------------------------------------------------
+
+I = {  # icônes (traits, 24x24)
+ "sms":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>',
+ "wa":'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>',
+ "phone":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+ "mail":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+ "pin":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+ "clock":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+ "check":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+ "lock":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+ "bolt":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+ "cart":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>',
+ "car":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-5l2-5h14l2 5v5"/><path d="M3 12h18"/></svg>',
+ "shirt":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 6.6 16 4a4 4 0 0 1-8 0L3.6 6.6a1 1 0 0 0-.5 1.2l1.2 3a1 1 0 0 0 1.2.6L7 11v9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-9l1.5.4a1 1 0 0 0 1.2-.6l1.2-3a1 1 0 0 0-.5-1.2z"/></svg>',
+ "box":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>',
+ "file":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+ "pill":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.9 4.9 0 0 0-7-7l-10 10a4.9 4.9 0 0 0 7 7z"/><path d="m8.5 8.5 7 7"/></svg>',
+ "gift":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
+ "key":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg>',
+ "card":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>',
+ "fb":'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg>',
+ "ig":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+ "in":'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>',
+ "menu":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
+}
+
+LOGO = ('<svg viewBox="0 0 220 56" role="img" aria-label="Templus"><g transform="translate(4 6)">'
+        '<rect x="15" y="0" width="14" height="44" rx="5" fill="#F4C651"/><rect x="0" y="15" width="44" height="14" rx="5" fill="#F4C651"/>'
+        '<rect x="15" y="15" width="14" height="14" fill="#E9AE1F"/></g>'
+        '<text x="58" y="38" font-family="Plus Jakarta Sans,Segoe UI,Arial,sans-serif" font-size="30" font-weight="800" fill="currentColor" letter-spacing="-0.5">Templus</text></svg>')
+
+def head(title, desc, path, extra=""):
+    return f"""<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{SITE}{path}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#173B4E">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+{extra}</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="topbar"><div class="container">
+  <span>🇫🇷 <a href="tel:{TEL_FR}">{TEL_FR_TXT}</a> &nbsp;·&nbsp; 🇱🇺 <a href="tel:{TEL_LU}">{TEL_LU_TXT}</a></span>
+  <span class="hide-sm">7h – 20h · Metz · Thionville · Luxembourg</span>
+</div></div>
+<header class="header"><div class="container">
+  <a class="logo" href="/" aria-label="Templus, retour à l'accueil">{LOGO}</a>
+  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">{I['menu']}</button>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <a href="/#comment">Comment ça marche</a>
+    <a href="/#services">Services</a>
+    <a href="/#tarifs">Tarifs</a>
+    <a href="/#faq">FAQ</a>
+    <a href="/recrutement.html">Recrutement</a>
+    <a class="btn btn-primary" href="sms:{TEL_FR}{SMS_BODY}">{I['sms']} Envoyer un SMS</a>
+  </nav>
+</div></header>
+<main id="main">
+"""
+
+FOOT = f"""</main>
+<footer class="footer"><div class="container">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="/" aria-label="Templus">{LOGO}</a>
+      <p style="margin-top:14px">Votre conciergerie par SMS à Metz, Thionville et Luxembourg. Une demande, un SMS, on s'occupe du reste.</p>
+      <div class="socials">
+        <a href="https://www.facebook.com/Templus-Metz-109044794131904" aria-label="Facebook" rel="noopener" target="_blank">{I['fb']}</a>
+        <a href="https://www.instagram.com/templus_conciergerie_par_sms/" aria-label="Instagram" rel="noopener" target="_blank">{I['ig']}</a>
+        <a href="https://www.linkedin.com/company/templus-conciergerie/" aria-label="LinkedIn" rel="noopener" target="_blank">{I['in']}</a>
+      </div>
+    </div>
+    <div>
+      <h4>Nous écrire</h4>
+      <ul>
+        <li>🇫🇷 <a href="sms:{TEL_FR}{SMS_BODY}">{TEL_FR_TXT}</a></li>
+        <li>🇱🇺 <a href="sms:{TEL_LU}{SMS_BODY}">{TEL_LU_TXT}</a></li>
+        <li><a href="https://wa.me/{WHATSAPP}" rel="noopener" target="_blank">WhatsApp</a></li>
+        <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+      </ul>
+    </div>
+    <div class="entity">
+      <h4>En France</h4>
+      <b>Templus</b> – Abderahim Chouhad (EI)<br>33, rue de Jemmapes<br>57100 Thionville<br>
+      <small>SIREN 889 932 976</small>
+    </div>
+    <div class="entity">
+      <h4>Au Luxembourg</h4>
+      <b>Templus</b> – Abderahim Chouhad<br>177, rue de Luxembourg<br>L-8077 Bertrange<br>
+      <small>RCS Luxembourg A44832<br>Aut. d'établissement n° 10162782/0<br>TVA LU35531729</small>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© <span data-year></span> Templus. Tous droits réservés.</span>
+    <span><a href="/mentions-legales.html">Mentions légales</a> · <a href="/confidentialite.html">Confidentialité</a> · <button class="linkbtn" type="button" data-cookie-settings>Cookies</button></span>
+  </div>
+</div></footer>
+<div class="mobile-bar">
+  <a class="btn btn-primary" href="sms:{TEL_FR}{SMS_BODY}">{I['sms']} SMS</a>
+  <a class="btn btn-wa" href="https://wa.me/{WHATSAPP}" rel="noopener" target="_blank">{I['wa']} WhatsApp</a>
+  <a class="btn btn-dark" href="tel:{TEL_FR}" aria-label="Appeler">{I['phone']}</a>
+</div>
+<div class="cookie" role="dialog" aria-live="polite" aria-label="Cookies">
+  <p>Nous utilisons un outil de mesure d'audience (Google Analytics) uniquement si vous l'acceptez. Vous pouvez changer d'avis à tout moment. <a href="/confidentialite.html">En savoir plus</a></p>
+  <div class="actions">
+    <button class="btn btn-primary" data-consent="yes">Accepter</button>
+    <button class="btn btn-outline" data-consent="no">Refuser</button>
+  </div>
+</div>
+<script src="/assets/main.js" defer></script>
+</body>
+</html>
+"""
+
+PAGES = {
+ "index.html": ("Templus — Conciergerie par SMS à Metz, Thionville et Luxembourg",
+                "Courses, garage, pressing, colis… Envoyez un SMS à Templus, un opérateur vous répond en 5 minutes. Sans inscription ni abonnement, paiement sécurisé. Metz, Thionville, Luxembourg.", "/"),
+ "recrutement.html": ("Recrutement — Templus", "Rejoignez Templus, la conciergerie par SMS du Grand Est et du Luxembourg : opérateur / livreur.", "/recrutement.html"),
+ "mentions-legales.html": ("Mentions légales — Templus", "Mentions légales du site templus.co (Templus France et Templus Luxembourg).", "/mentions-legales.html"),
+ "confidentialite.html": ("Politique de confidentialité — Templus", "Comment Templus collecte et protège vos données personnelles.", "/confidentialite.html"),
+ "404.html": ("Page introuvable — Templus", "Cette page n'existe pas.", "/404.html"),
+}
+
+def render(text):
+    ctx = dict(TEL_FR=TEL_FR, TEL_FR_TXT=TEL_FR_TXT, TEL_LU=TEL_LU, TEL_LU_TXT=TEL_LU_TXT,
+               WHATSAPP=WHATSAPP, EMAIL=EMAIL, SMS_BODY=SMS_BODY, SITE=SITE)
+    text = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: I[m.group(1)], text)
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: ctx[m.group(1)], text)
+
+def main():
+    if DIST.exists(): shutil.rmtree(DIST)
+    DIST.mkdir()
+    shutil.copytree(ROOT / "assets", DIST / "assets")
+    for name, (title, desc, path) in PAGES.items():
+        body = (SRC / name).read_text(encoding="utf-8")
+        extra = ""
+        if (SRC / (name + ".head")).exists():
+            extra = render((SRC / (name + ".head")).read_text(encoding="utf-8"))
+        (DIST / name).write_text(head(title, desc, path, extra) + render(body) + FOOT, encoding="utf-8")
+    for f in (SRC / "static").iterdir():
+        shutil.copy(f, DIST / f.name)
+    print("OK ->", DIST)
+
+if __name__ == "__main__":
+    main()

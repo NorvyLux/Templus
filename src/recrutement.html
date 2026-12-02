@@ -1,0 +1,48 @@
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#F4C651">Recrutement</span>
+    <h1>Rejoignez l'équipe Templus</h1>
+    <p class="lead">Templus, c'est la conciergerie par SMS du Grand Est et du Luxembourg. Une demande arrive, on met tout en œuvre pour la réaliser vite et bien. Envie de participer à l'aventure ?</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container two">
+    <article class="job reveal">
+      <h2>Opérateur / livreur</h2>
+      <div class="tags"><span>Stage rémunéré</span><span>3 mois</span><span>Permis B</span><span>Metz · Thionville · Luxembourg</span></div>
+      <h3>Votre mission</h3>
+      <ul class="checks" style="margin-bottom:24px">
+        <li>{{icon:check}}<span>Traiter les demandes des clients par SMS ou par téléphone</span></li>
+        <li>{{icon:check}}<span>Faire les courses et les livraisons en véhicule léger</span></li>
+        <li>{{icon:check}}<span>Accueillir les clients avec le sourire lors des livraisons, dépôts et enlèvements</span></li>
+        <li>{{icon:check}}<span>Prendre soin des marchandises et de la qualité du service rendu</span></li>
+        <li>{{icon:check}}<span>Participer aux actions marketing</span></li>
+      </ul>
+      <h3>Votre profil</h3>
+      <ul class="checks">
+        <li>{{icon:check}}<span>Titulaire du permis B</span></li>
+        <li>{{icon:check}}<span>Dynamique, curieux et motivé</span></li>
+        <li>{{icon:check}}<span>Sens du service et de la relation client</span></li>
+      </ul>
+    </article>
+    <div class="reveal">
+      <form class="card-form" action="/contact.php" method="post" data-ajax enctype="multipart/form-data">
+        <h2 style="font-size:1.5rem">Postuler</h2>
+        <p style="color:var(--muted)">Laissez-nous vos coordonnées et quelques mots sur vous. Nous vous recontactons rapidement. Vous pouvez aussi envoyer votre CV à <a href="mailto:{{EMAIL}}?subject=Candidature%20Templus">{{EMAIL}}</a>.</p>
+        <input type="hidden" name="subject" value="Candidature – Opérateur / livreur">
+        <div class="row">
+          <div class="field"><label for="r-name">Nom et prénom *</label><input id="r-name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="r-phone">Téléphone *</label><input id="r-phone" name="phone" type="tel" required autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="r-email">E-mail *</label><input id="r-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="r-msg">Présentez-vous en quelques lignes *</label><textarea id="r-msg" name="message" required></textarea></div>
+        <div class="field"><label for="r-cv">CV (PDF, 5 Mo max.)</label><input id="r-cv" name="cv" type="file" accept=".pdf,.doc,.docx"></div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent"><input type="checkbox" name="consent" required> <span>J'accepte que mes données soient utilisées pour étudier ma candidature, conformément à la <a href="/confidentialite.html">politique de confidentialité</a>.</span></label>
+        <button class="btn btn-primary" type="submit">{{icon:mail}} Envoyer ma candidature</button>
+        <div class="form-msg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>

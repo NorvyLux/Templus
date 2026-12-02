@@ -1,0 +1,45 @@
+# ==========================================================
+# Templus — configuration Apache (OVH)
+# ==========================================================
+RewriteEngine On
+
+# HTTPS + domaine sans www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://templus.co%{REQUEST_URI} [L,R=301]
+
+# Redirections des anciennes pages WordPress (préserve le référencement)
+RewriteRule ^about/?$                       /#services                [R=301,L,NE]
+RewriteRule ^services/?$                    /#services                [R=301,L,NE]
+RewriteRule ^faq/?$                         /#faq                     [R=301,L,NE]
+RewriteRule ^contact-us/?$                  /#contact                 [R=301,L,NE]
+RewriteRule ^recrutement/?$                 /recrutement.html         [R=301,L]
+RewriteRule ^mentions-legales/?$            /mentions-legales.html    [R=301,L]
+RewriteRule ^politique-de-confidentialite/?$ /confidentialite.html    [R=301,L]
+RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|xmlrpc\.php) - [G,L]
+
+ErrorDocument 404 /404.html
+
+# Sécurité
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Compression et cache
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+Options -Indexes

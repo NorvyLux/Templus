@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" role="img" aria-label="Templus">
+  <g transform="translate(4 6)">
+    <rect x="15" y="0" width="14" height="44" rx="5" fill="#F4C651"/>
+    <rect x="0" y="15" width="44" height="14" rx="5" fill="#F4C651"/>
+    <rect x="15" y="15" width="14" height="14" fill="#E9AE1F"/>
+  </g>
+  <text x="58" y="38" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-size="30" font-weight="800" fill="currentColor" letter-spacing="-0.5">Templus</text>
+</svg>
