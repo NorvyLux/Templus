@@ -1,0 +1,95 @@
+<section class="page-hero biz-hero">
+  <div class="container biz-grid">
+    <div>
+      <span class="eyebrow" style="color:#F4C651">Conciergerie d'entreprise</span>
+      <h1>Offrez du temps à vos équipes</h1>
+      <p class="lead">Courses, pressing, entretien du véhicule, colis, démarches : vos collaborateurs nous confient leurs tâches du quotidien par SMS, et restent concentrés sur leur travail. Templus s'occupe aussi des besoins de vos bureaux.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#devis">Demander une proposition</a>
+        <a class="btn btn-ghost" href="tel:{{TEL_LU}}">{{icon:phone}} {{TEL_LU_TXT}}</a>
+      </div>
+    </div>
+    <figure class="biz-photo"><img src="/assets/img/vehicule.webp" width="800" height="1000" alt="Un assistant Templus prend en charge une voiture de service"></figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">Pour qui ?</span>
+      <h2>Une conciergerie adaptée à votre activité</h2>
+    </div>
+    <div class="grid-services" style="margin-top:40px">
+      <div class="card reveal"><div class="ico">{{icon:gift}}</div><h3>Entreprises &amp; PME</h3><p>Un avantage concret pour vos salariés : ils déposent leurs demandes personnelles, on s'en charge pendant leur journée.</p></div>
+      <div class="card reveal"><div class="ico">{{icon:file}}</div><h3>Cabinets &amp; bureaux</h3><p>Dépôt et retrait de plis et de documents, courses pour le bureau, petites livraisons urgentes.</p></div>
+      <div class="card reveal"><div class="ico">{{icon:key}}</div><h3>Agences &amp; gestionnaires</h3><p>Remise de clés, accueil d'un artisan, dépôt de documents chez vos locataires ou propriétaires.</p></div>
+      <div class="card reveal"><div class="ico">{{icon:car}}</div><h3>Véhicules de service</h3><p>Conduite au garage, entretien, pneus : vos véhicules sont pris en charge et ramenés, sans immobiliser vos équipes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section services">
+  <div class="container two">
+    <div class="reveal">
+      <span class="eyebrow">Pourquoi Templus</span>
+      <h2>Simple pour vos équipes, simple pour vous</h2>
+      <ul class="checks" style="margin-top:24px">
+        <li>{{icon:check}}<span><b>Rien à installer :</b> vos collaborateurs écrivent par SMS ou WhatsApp, comme à un collègue.</span></li>
+        <li>{{icon:check}}<span><b>Réponse en 5 minutes</b> avec un prix, de 7h à 20h.</span></li>
+        <li>{{icon:check}}<span><b>Des assistants identifiés,</b> en tenue Templus, sur Metz, Thionville et Luxembourg.</span></li>
+        <li>{{icon:check}}<span><b>Paiement sécurisé</b> par lien Paytweak.</span></li>
+        <li>{{icon:check}}<span><b>Un fonctionnement défini avec vous :</b> prestations prises en charge par l'entreprise ou par le salarié, périmètre, facturation.</span></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Comment ça se passe</span>
+      <ol class="biz-steps">
+        <li><b>On échange</b><span>Vos besoins, le nombre de collaborateurs, les sites concernés.</span></li>
+        <li><b>On vous fait une proposition</b><span>Périmètre des services et modalités de prise en charge.</span></li>
+        <li><b>On présente le service à vos équipes</b><span>Un message ou une affiche avec le numéro à contacter.</span></li>
+        <li><b>Vos collaborateurs nous écrivent</b><span>On s'occupe du reste.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="devis">
+  <div class="container contact">
+    <div class="reveal">
+      <span class="eyebrow">Proposition</span>
+      <h2>Parlons de votre entreprise</h2>
+      <p class="lead">Décrivez-nous vos besoins : nous revenons vers vous sous 24 h avec une proposition adaptée.</p>
+      <ul class="contact-list">
+        <li><span class="ico">{{icon:phone}}</span><div><a href="tel:{{TEL_LU}}">{{TEL_LU_TXT}}</a><small>Luxembourg</small></div></li>
+        <li><span class="ico">{{icon:phone}}</span><div><a href="tel:{{TEL_FR}}">{{TEL_FR_TXT}}</a><small>France</small></div></li>
+        <li><span class="ico">{{icon:mail}}</span><div><a href="mailto:{{EMAIL}}?subject=Conciergerie%20d%27entreprise">{{EMAIL}}</a><small>Réponse sous 24 h</small></div></li>
+      </ul>
+    </div>
+    <form class="card-form reveal" action="/contact.php" method="post" data-ajax>
+      <input type="hidden" name="subject" value="Demande entreprise">
+      <div class="row">
+        <div class="field"><label for="b-company">Entreprise *</label><input id="b-company" name="company" required autocomplete="organization"></div>
+        <div class="field"><label for="b-size">Effectif</label>
+          <select id="b-size" name="size"><option value="">—</option><option>1 à 10</option><option>11 à 50</option><option>51 à 250</option><option>Plus de 250</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="b-name">Nom et fonction *</label><input id="b-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="b-phone">Téléphone</label><input id="b-phone" name="phone" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="b-email">E-mail professionnel *</label><input id="b-email" name="email" type="email" required autocomplete="email"></div>
+      <fieldset class="needs">
+        <legend>Besoins</legend>
+        <label><input type="checkbox" name="needs[]" value="Avantage salariés"> Avantage salariés</label>
+        <label><input type="checkbox" name="needs[]" value="Courses et plis de bureau"> Courses et plis de bureau</label>
+        <label><input type="checkbox" name="needs[]" value="Remise de clés"> Remise de clés</label>
+        <label><input type="checkbox" name="needs[]" value="Véhicules de service"> Véhicules de service</label>
+      </fieldset>
+      <div class="field"><label for="b-msg">Votre message *</label><textarea id="b-msg" name="message" required placeholder="Sites concernés, fréquence, attentes…"></textarea></div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent"><input type="checkbox" name="consent" required> <span>J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la <a href="/confidentialite.html">politique de confidentialité</a>.</span></label>
+      <button class="btn btn-dark" type="submit">{{icon:mail}} Envoyer ma demande</button>
+      <div class="form-msg" role="status"></div>
+    </form>
+  </div>
+</section>

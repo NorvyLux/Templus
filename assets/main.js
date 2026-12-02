@@ -80,7 +80,7 @@ const GA_ID = "";
       msg.className = "form-msg";
       btn.disabled = true;
       const label = btn.innerHTML;
-      btn.textContent = "Envoi…";
+      btn.textContent = document.documentElement.lang === "en" ? "Sending…" : "Envoi…";
       try {
         const r = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } });
         const data = await r.json().catch(() => ({}));
@@ -92,7 +92,7 @@ const GA_ID = "";
           throw new Error(data.message || "Erreur");
         }
       } catch (err) {
-        msg.textContent = (err && err.message && err.message !== "Erreur" && err.message !== "Failed to fetch") ? err.message : "L'envoi n'a pas abouti. Écrivez-nous directement à info@templus.co.";
+        msg.textContent = (err && err.message && err.message !== "Erreur" && err.message !== "Failed to fetch") ? err.message : (document.documentElement.lang === "en" ? "Sending failed. Please email us at info@templus.co." : "L'envoi n'a pas abouti. Écrivez-nous directement à info@templus.co.");
         msg.classList.add("err");
       } finally {
         btn.disabled = false;

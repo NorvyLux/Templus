@@ -42,20 +42,50 @@ I = {  # icônes (traits, 24x24)
 
 LOGO = '<svg viewBox="0 0 150 58" role="img" aria-label="Templus, super assistant"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE066"/><stop offset="1" stop-color="#F2A532"/></linearGradient></defs><g><rect x="2" y="4" width="6" height="6" rx="1.2" fill="#F4C651"/><rect x="10" y="0" width="5" height="5" rx="1" fill="#F4C651"/><rect x="10" y="7" width="5" height="5" rx="1" fill="#F4C651" opacity=".8"/><path d="M24 8h14a14 14 0 0 1 14 14v6a14 14 0 0 1-14 14H28l-10 9 2-10.5A14 14 0 0 1 10 28v-6A14 14 0 0 1 24 8z" fill="url(#tg)"/></g><text x="30" y="35" font-family="Plus Jakarta Sans,Segoe UI,Arial,sans-serif" font-size="27" font-weight="800" fill="currentColor" letter-spacing="-0.6">Templus</text><text x="32" y="54" font-family="Plus Jakarta Sans,Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" fill="currentColor" opacity=".72">Super assistant</text></svg>'
 
-def head(title, desc, path, extra=""):
+# ------------------------------------------------------------------ textes communs FR / EN
+T = {
+ "fr": dict(locale="fr_FR", skip="Aller au contenu", hours="7h – 20h · Metz · Thionville · Luxembourg",
+   home_label="Templus, retour à l'accueil", menu="Ouvrir le menu", nav_label="Navigation principale",
+   nav=[("#comment","Comment ça marche"),("#services","Services"),("#tarifs","Tarifs"),("entreprises.html","Entreprises"),("#faq","FAQ"),("recrutement.html","Recrutement")],
+   send="Envoyer un SMS", tagline="Votre super assistant par SMS à Metz, Thionville et Luxembourg. Une demande, un SMS, on s'occupe du reste.",
+   write="Nous écrire", fr="En France", lu="Au Luxembourg", rights="Tous droits réservés.",
+   legal="Mentions légales", privacy="Confidentialité", cookies="Cookies", call="Appeler",
+   cookie_txt="Nous utilisons un outil de mesure d'audience (Google Analytics) uniquement si vous l'acceptez. Vous pouvez changer d'avis à tout moment.",
+   more="En savoir plus", accept="Accepter", refuse="Refuser", aut="Aut. d'établissement n°", vat="TVA",
+   other_lang="EN", other_label="English version"),
+ "en": dict(locale="en_GB", skip="Skip to content", hours="7am – 8pm · Metz · Thionville · Luxembourg",
+   home_label="Templus, back to home", menu="Open menu", nav_label="Main navigation",
+   nav=[("#how","How it works"),("#services","Services"),("#pricing","Pricing"),("business.html","Business"),("#faq","FAQ")],
+   send="Send a text", tagline="Your personal assistant by text message in Metz, Thionville and Luxembourg. One request, one text, we handle the rest.",
+   write="Contact us", fr="In France", lu="In Luxembourg", rights="All rights reserved.",
+   legal="Legal notice", privacy="Privacy", cookies="Cookies", call="Call",
+   cookie_txt="We only use an audience measurement tool (Google Analytics) if you agree. You can change your mind at any time.",
+   more="Learn more", accept="Accept", refuse="Decline", aut="Business permit no.", vat="VAT",
+   other_lang="FR", other_label="Version française"),
+}
+
+def head(lang, title, desc, path, alt, extra=""):
+    t = T[lang]; p = "/" if lang == "fr" else "/en/"
+    nav = "\n".join(f'    <a href="{p}{h if not h.startswith("#") else h}">{l}</a>' for h, l in t["nav"])
+    alt_fr, alt_en = (path, alt) if lang == "fr" else (alt, path)
+    hreflang = ""
+    if alt:
+        hreflang = (f'<link rel="alternate" hreflang="fr" href="{SITE}{alt_fr}">\n'
+                    f'<link rel="alternate" hreflang="en" href="{SITE}{alt_en}">\n')
+    switch = f'<a class="lang" href="{alt or ("/" if lang=="en" else "/en/")}" hreflang="{"en" if lang=="fr" else "fr"}" aria-label="{t["other_label"]}">{t["other_lang"]}</a>'
     return f"""<!doctype html>
-<html lang="fr">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{SITE}{path}">
-<meta property="og:type" content="website">
+{hreflang}<meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}{path}">
-<meta property="og:locale" content="fr_FR">
+<meta property="og:locale" content="{t['locale']}">
 <meta property="og:image" content="{SITE}/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#173B4E">
@@ -65,32 +95,31 @@ def head(title, desc, path, extra=""):
 <link rel="stylesheet" href="/assets/style.css">
 {extra}</head>
 <body>
-<a class="skip" href="#main">Aller au contenu</a>
+<a class="skip" href="#main">{t['skip']}</a>
 <div class="topbar"><div class="container">
   <span>🇫🇷 <a href="tel:{TEL_FR}">{TEL_FR_TXT}</a> &nbsp;·&nbsp; 🇱🇺 <a href="tel:{TEL_LU}">{TEL_LU_TXT}</a></span>
-  <span class="hide-sm">7h – 20h · Metz · Thionville · Luxembourg</span>
+  <span><span class="hide-sm">{t['hours']} &nbsp;·&nbsp;</span> {switch}</span>
 </div></div>
 <header class="header"><div class="container">
-  <a class="logo" href="/" aria-label="Templus, retour à l'accueil">{LOGO}</a>
-  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">{I['menu']}</button>
-  <nav class="nav" id="nav" aria-label="Navigation principale">
-    <a href="/#comment">Comment ça marche</a>
-    <a href="/#services">Services</a>
-    <a href="/#tarifs">Tarifs</a>
-    <a href="/#faq">FAQ</a>
-    <a href="/recrutement.html">Recrutement</a>
-    <a class="btn btn-primary" href="sms:{TEL_FR}{SMS_BODY}">{I['sms']} Envoyer un SMS</a>
+  <a class="logo" href="{p}" aria-label="{t['home_label']}">{LOGO}</a>
+  <button class="burger" aria-label="{t['menu']}" aria-expanded="false" aria-controls="nav">{I['menu']}</button>
+  <nav class="nav" id="nav" aria-label="{t['nav_label']}">
+{nav}
+    <a class="btn btn-primary" href="sms:{TEL_FR}{SMS_BODY_L[lang]}">{I['sms']} {t['send']}</a>
   </nav>
 </div></header>
 <main id="main">
 """
 
-FOOT = f"""</main>
+def foot(lang):
+    t = T[lang]; p = "/" if lang == "fr" else "/en/"
+    legal = "/mentions-legales.html"; priv = "/confidentialite.html"
+    return f"""</main>
 <footer class="footer"><div class="container">
   <div class="foot-grid">
     <div>
-      <a class="logo" href="/" aria-label="Templus">{LOGO}</a>
-      <p style="margin-top:14px">Votre super assistant par SMS à Metz, Thionville et Luxembourg. Une demande, un SMS, on s'occupe du reste.</p>
+      <a class="logo" href="{p}" aria-label="Templus">{LOGO}</a>
+      <p style="margin-top:14px">{t['tagline']}</p>
       <div class="socials">
         <a href="https://www.facebook.com/Templus-Metz-109044794131904" aria-label="Facebook" rel="noopener" target="_blank">{I['fb']}</a>
         <a href="https://www.instagram.com/templus_conciergerie_par_sms/" aria-label="Instagram" rel="noopener" target="_blank">{I['ig']}</a>
@@ -98,40 +127,40 @@ FOOT = f"""</main>
       </div>
     </div>
     <div>
-      <h4>Nous écrire</h4>
+      <h4>{t['write']}</h4>
       <ul>
-        <li>🇫🇷 <a href="sms:{TEL_FR}{SMS_BODY}">{TEL_FR_TXT}</a></li>
-        <li>🇱🇺 <a href="sms:{TEL_LU}{SMS_BODY}">{TEL_LU_TXT}</a></li>
+        <li>🇫🇷 <a href="sms:{TEL_FR}{SMS_BODY_L[lang]}">{TEL_FR_TXT}</a></li>
+        <li>🇱🇺 <a href="sms:{TEL_LU}{SMS_BODY_L[lang]}">{TEL_LU_TXT}</a></li>
         <li><a href="https://wa.me/{WHATSAPP}" rel="noopener" target="_blank">WhatsApp</a></li>
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
       </ul>
     </div>
     <div class="entity">
-      <h4>En France</h4>
+      <h4>{t['fr']}</h4>
       <b>Templus</b> – Abderahim Chouhad (EI)<br>33, rue de Jemmapes<br>57100 Thionville<br>
       <small>SIREN 889 932 976</small>
     </div>
     <div class="entity">
-      <h4>Au Luxembourg</h4>
+      <h4>{t['lu']}</h4>
       <b>Templus</b> – Abderahim Chouhad<br>177, rue de Luxembourg<br>L-8077 Bertrange<br>
-      <small>RCS Luxembourg A44832<br>Aut. d'établissement n° 10162782/0<br>TVA LU35531729</small>
+      <small>RCS Luxembourg A44832<br>{t['aut']} 10162782/0<br>{t['vat']} LU35531729</small>
     </div>
   </div>
   <div class="foot-bottom">
-    <span>© <span data-year></span> Templus. Tous droits réservés.</span>
-    <span><a href="/mentions-legales.html">Mentions légales</a> · <a href="/confidentialite.html">Confidentialité</a> · <button class="linkbtn" type="button" data-cookie-settings>Cookies</button></span>
+    <span>© <span data-year></span> Templus. {t['rights']}</span>
+    <span><a href="{legal}">{t['legal']}</a> · <a href="{priv}">{t['privacy']}</a> · <button class="linkbtn" type="button" data-cookie-settings>{t['cookies']}</button></span>
   </div>
 </div></footer>
 <div class="mobile-bar">
-  <a class="btn btn-primary" href="sms:{TEL_FR}{SMS_BODY}">{I['sms']} SMS</a>
+  <a class="btn btn-primary" href="sms:{TEL_FR}{SMS_BODY_L[lang]}">{I['sms']} SMS</a>
   <a class="btn btn-wa" href="https://wa.me/{WHATSAPP}" rel="noopener" target="_blank">{I['wa']} WhatsApp</a>
-  <a class="btn btn-dark" href="tel:{TEL_FR}" aria-label="Appeler">{I['phone']}</a>
+  <a class="btn btn-dark" href="tel:{TEL_FR}" aria-label="{t['call']}">{I['phone']}</a>
 </div>
 <div class="cookie" role="dialog" aria-live="polite" aria-label="Cookies">
-  <p>Nous utilisons un outil de mesure d'audience (Google Analytics) uniquement si vous l'acceptez. Vous pouvez changer d'avis à tout moment. <a href="/confidentialite.html">En savoir plus</a></p>
+  <p>{t['cookie_txt']} <a href="{priv}">{t['more']}</a></p>
   <div class="actions">
-    <button class="btn btn-primary" data-consent="yes">Accepter</button>
-    <button class="btn btn-outline" data-consent="no">Refuser</button>
+    <button class="btn btn-primary" data-consent="yes">{t['accept']}</button>
+    <button class="btn btn-outline" data-consent="no">{t['refuse']}</button>
   </div>
 </div>
 <script>window.TEMPLUS={{telFr:"{TEL_FR}",telFrTxt:"{TEL_FR_TXT}",telLu:"{TEL_LU}",telLuTxt:"{TEL_LU_TXT}",whatsapp:"{WHATSAPP}"}};</script>
@@ -141,39 +170,63 @@ FOOT = f"""</main>
 </html>
 """
 
-PAGES = {
- "index.html": ("Templus — Conciergerie par SMS à Metz, Thionville et Luxembourg",
-                "Courses, garage, pressing, colis… Envoyez un SMS à Templus, un opérateur vous répond en 5 minutes. Sans inscription ni abonnement, paiement sécurisé. Metz, Thionville, Luxembourg.", "/"),
- "recrutement.html": ("Recrutement — Templus", "Rejoignez Templus, la conciergerie par SMS du Grand Est et du Luxembourg : opérateur / livreur.", "/recrutement.html"),
- "mentions-legales.html": ("Mentions légales — Templus", "Mentions légales du site templus.co (Templus France et Templus Luxembourg).", "/mentions-legales.html"),
- "confidentialite.html": ("Politique de confidentialité — Templus", "Comment Templus collecte et protège vos données personnelles.", "/confidentialite.html"),
- "404.html": ("Page introuvable — Templus", "Cette page n'existe pas.", "/404.html"),
-}
+SMS_BODY_L = {"fr": SMS_BODY, "en": "?body=Hello%20Templus%2C%20"}
 
-def render(text):
+# fichier source, chemin publié, langue, titre, description, page équivalente dans l'autre langue
+PAGES = [
+ ("index.html", "/", "fr", "Templus — Conciergerie par SMS à Metz, Thionville et Luxembourg",
+  "Courses, garage, pressing, colis… Envoyez un SMS à Templus, un opérateur vous répond en 5 minutes. Sans inscription ni abonnement, paiement sécurisé. Metz, Thionville, Luxembourg.", "/en/"),
+ ("entreprises.html", "/entreprises.html", "fr", "Conciergerie d'entreprise — Templus",
+  "Conciergerie pour vos salariés, courses et courses de bureau, véhicules de service, remises de clés : Templus accompagne les entreprises de Metz, Thionville et Luxembourg.", "/en/business.html"),
+ ("recrutement.html", "/recrutement.html", "fr", "Recrutement — Templus", "Rejoignez Templus, la conciergerie par SMS du Grand Est et du Luxembourg : opérateur / livreur.", None),
+ ("mentions-legales.html", "/mentions-legales.html", "fr", "Mentions légales — Templus", "Mentions légales du site templus.co (Templus France et Templus Luxembourg).", None),
+ ("confidentialite.html", "/confidentialite.html", "fr", "Politique de confidentialité — Templus", "Comment Templus collecte et protège vos données personnelles.", None),
+ ("404.html", "/404.html", "fr", "Page introuvable — Templus", "Cette page n'existe pas.", None),
+ ("en/index.html", "/en/", "en", "Templus — Personal assistant by text message in Metz, Thionville & Luxembourg",
+  "Groceries, car servicing, dry cleaning, parcels… Text Templus and an operator replies within 5 minutes with a price. No sign-up, no subscription, secure payment.", "/"),
+ ("en/business.html", "/en/business.html", "en", "Corporate concierge — Templus",
+  "Concierge services for your employees, office errands, company vehicles and key handovers in Metz, Thionville and Luxembourg.", "/entreprises.html"),
+]
+
+def render(text, lang="fr"):
     ctx = dict(TEL_FR=TEL_FR, TEL_FR_TXT=TEL_FR_TXT, TEL_LU=TEL_LU, TEL_LU_TXT=TEL_LU_TXT,
-               WHATSAPP=WHATSAPP, EMAIL=EMAIL, SMS_BODY=SMS_BODY, SITE=SITE)
+               WHATSAPP=WHATSAPP, EMAIL=EMAIL, SMS_BODY=SMS_BODY_L[lang], SITE=SITE)
     text = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: I[m.group(1)], text)
     return re.sub(r"\{\{(\w+)\}\}", lambda m: ctx[m.group(1)], text)
+
+def relativize(html, depth):
+    """Chemins relatifs : marche sur templus.co comme sur GitHub Pages (sous-dossier)."""
+    up = "../" * depth
+    def fix(m):
+        attr, url = m.group(1), m.group(2)
+        if url == "" : url = "./" if not depth else up
+        elif url.startswith("#"): url = ("./" if not depth else up) + url
+        else: url = up + url
+        if url.startswith("../") and url.endswith("/#"): pass
+        return f'{attr}="{url}"'
+    html = re.sub(r'(href|src|action)="/(?!/)([^"]*)"', fix, html)
+    # "/en/" depuis /en/ -> "./"
+    if depth: html = html.replace('href="../en/#', 'href="./#').replace('href="../en/', 'href="')
+    return html.replace('href=""', 'href="./"')
 
 def main():
     if DIST.exists(): shutil.rmtree(DIST)
     DIST.mkdir()
     shutil.copytree(ROOT / "assets", DIST / "assets")
-    for name, (title, desc, path) in PAGES.items():
-        body = (SRC / name).read_text(encoding="utf-8")
+    vers = {f: hashlib.md5((ROOT / "assets" / f).read_bytes()).hexdigest()[:8] for f in ("style.css", "main.js", "chat.js")}
+    for src, path, lang, title, desc, alt in PAGES:
+        body = (SRC / src).read_text(encoding="utf-8")
         extra = ""
-        if (SRC / (name + ".head")).exists():
-            extra = render((SRC / (name + ".head")).read_text(encoding="utf-8"))
-        html = head(title, desc, path, extra) + render(body) + FOOT
-        # Chemins relatifs : le site marche sur templus.co comme sur GitHub Pages (sous-dossier)
-        html = html.replace('href="/"', 'href="./"').replace('href="/#', 'href="./#')
-        html = re.sub(r'(href|src|action)="/(?!/)', r'\1="', html)
-        # Version des fichiers : force le rechargement après chaque mise à jour (cache navigateur)
-        for f in ("style.css", "main.js", "chat.js"):
-            v = hashlib.md5((ROOT / "assets" / f).read_bytes()).hexdigest()[:8]
+        if (SRC / (src + ".head")).exists():
+            extra = render((SRC / (src + ".head")).read_text(encoding="utf-8"), lang)
+        html = head(lang, title, desc, path, alt, extra) + render(body, lang) + foot(lang)
+        depth = src.count("/")
+        html = relativize(html, depth)
+        for f, v in vers.items():
             html = html.replace(f'assets/{f}"', f'assets/{f}?v={v}"')
-        (DIST / name).write_text(html, encoding="utf-8")
+        out = DIST / src
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(html, encoding="utf-8")
     for f in (SRC / "static").iterdir():
         shutil.copy(f, DIST / f.name)
     print("OK ->", DIST)

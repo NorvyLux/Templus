@@ -8,6 +8,8 @@ $FROM = 'no-reply@templus.co';        // expéditeur (doit être une adresse du 
 $MAX_FILE = 5 * 1024 * 1024;          // 5 Mo
 
 header('Content-Type: application/json; charset=utf-8');
+$EN = (($_POST['lang'] ?? '') === 'en');
+function tr($fr, $en) { global $EN; return $EN ? $en : $fr; }
 function out($ok, $msg, $code = 200) { http_response_code($code); echo json_encode(['ok' => $ok, 'message' => $msg]); exit; }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') out(false, 'Méthode non autorisée.', 405);
@@ -20,9 +22,12 @@ $phone   = $clean($_POST['phone'] ?? '');
 $subject = $clean($_POST['subject'] ?? 'Message du site');
 $message = trim(strip_tags((string)($_POST['message'] ?? '')));
 $consent = !empty($_POST['consent']);
+$company = $clean($_POST['company'] ?? '');
+$size    = $clean($_POST['size'] ?? '');
+$needs   = array_map($clean, (array)($_POST['needs'] ?? []));
 
-if ($name === '' || !$email || $message === '') out(false, 'Merci de remplir les champs obligatoires.', 422);
-if (!$consent) out(false, 'Merci de cocher la case de consentement.', 422);
+if ($name === '' || !$email || $message === '') out(false, tr('Merci de remplir les champs obligatoires.', 'Please fill in the required fields.'), 422);
+if (!$consent) out(false, tr('Merci de cocher la case de consentement.', 'Please tick the consent box.'), 422);
 if (mb_strlen($message) > 5000) out(false, 'Votre message est trop long.', 422);
 
 // Limite simple : 1 envoi / 30 s par visiteur
@@ -31,7 +36,11 @@ if (!empty($_SESSION['last']) && time() - $_SESSION['last'] < 30) out(false, 'Me
 $_SESSION['last'] = time();
 
 $body  = "Nouveau message depuis templus.co\n\n";
-$body .= "Objet : $subject\nNom : $name\nE-mail : $email\nTéléphone : $phone\n\n$message\n";
+$body .= "Objet : $subject\nNom : $name\nE-mail : $email\nTéléphone : $phone\n";
+if ($company !== '') $body .= "Société : $company\n";
+if ($size !== '')    $body .= "Effectif : $size\n";
+if ($needs)          $body .= "Besoins : " . implode(', ', $needs) . "\n";
+$body .= "\n$message\n";
 
 $boundary = md5(uniqid('', true));
 $headers  = "From: Templus <$FROM>\r\nReply-To: $name <$email>\r\nMIME-Version: 1.0\r\n";
@@ -54,6 +63,6 @@ $mail .= "--$boundary--";
 
 $subj = '=?UTF-8?B?' . base64_encode('[Templus] ' . $subject . ' – ' . $name) . '?=';
 if (mail($TO, $subj, $mail, $headers, "-f$FROM")) {
-  out(true, 'Merci ! Votre message est bien parti. Nous vous répondons sous 24 h.');
+  out(true, tr('Merci ! Votre message est bien parti. Nous vous répondons sous 24 h.', 'Thank you! Your message has been sent. We will reply within 24 hours.'));
 }
 out(false, "L'envoi n'a pas abouti. Écrivez-nous directement à $TO.", 500);

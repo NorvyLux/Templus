@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://templus.co/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://templus.co/entreprises.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://templus.co/en/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://templus.co/en/business.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://templus.co/recrutement.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://templus.co/mentions-legales.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://templus.co/confidentialite.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
