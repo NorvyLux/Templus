@@ -102,13 +102,10 @@ addEventListener("pageshow", function () {{ if (!location.hash) scrollTo(0, 0); 
 {extra}</head>
 <body>
 <a class="skip" href="#main">{t['skip']}</a>
-<div class="topbar"><div class="container">
-  <span>🇫🇷 <a href="tel:{TEL_FR}">{TEL_FR_TXT}</a> &nbsp;·&nbsp; 🇱🇺 <a href="tel:{TEL_LU}">{TEL_LU_TXT}</a></span>
-  <span><span class="hide-sm">{t['hours']} &nbsp;·&nbsp;</span> {switch}</span>
-</div></div>
 <header class="header"><div class="container">
   <a class="logo" href="{p}" aria-label="{t['home_label']}">{LOGO}</a>
-  <button class="burger" aria-label="{t['menu']}" aria-expanded="false" aria-controls="nav">{I['menu']}</button>
+  <div class="head-right">{switch}
+  <button class="burger" aria-label="{t['menu']}" aria-expanded="false" aria-controls="nav">{I['menu']}</button></div>
   <nav class="nav" id="nav" aria-label="{t['nav_label']}">
 {nav}
     <a class="btn btn-primary" href="{p}#contact">{I['phone']} {t['send']}</a>

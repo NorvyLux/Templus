@@ -533,3 +533,24 @@ form.card-form{background:#fff;border:1px solid var(--line);border-radius:24px;p
 .footer.motif::after{right:auto;left:-70px;top:auto;bottom:-60px;opacity:.05}
 @media (max-width:860px){.tp-chat:not(.open) .tp-fab{padding:6px}.tp-chat:not(.open) .tp-fab-txt{max-width:0;opacity:0}}
 .phone-head .av-light{background:var(--cream)}
+
+/* En-tête sans bandeau du haut + bouton de langue */
+.header .container{gap:16px}
+.head-right{display:flex;align-items:center;gap:10px;order:3}
+.header .lang{color:var(--navy);background:transparent;border:1.5px solid var(--line);height:30px;min-width:40px;font-weight:700;text-decoration:none}
+.header .lang:hover{background:var(--yellow);border-color:var(--yellow);color:var(--navy)!important}
+.nav{order:2}
+@media (min-width:861px){.head-right{order:3}}
+
+/* Barre du bas (mobile) plus fine */
+@media (max-width:860px){
+  .mobile-bar{gap:6px;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+  .mobile-bar .btn{padding:8px 8px;font-size:.84rem;min-height:40px;gap:6px;box-shadow:none}
+  .mobile-bar .btn svg{width:17px;height:17px}
+  .mobile-bar .btn-dark{flex:0 0 48px}
+  body{padding-bottom:56px}
+  .tp-chat{bottom:calc(64px + env(safe-area-inset-bottom))}
+  .cookie{bottom:70px}
+}
+@media (min-width:861px){.header .container{justify-content:flex-start}.nav{margin-left:auto}.head-right{margin-left:16px}}
+@media (max-width:860px){.head-right{margin-left:auto}}
