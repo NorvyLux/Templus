@@ -209,6 +209,7 @@ def render(text, lang="fr"):
     ctx = dict(TEL_FR=TEL_FR, TEL_FR_TXT=TEL_FR_TXT, TEL_LU=TEL_LU, TEL_LU_TXT=TEL_LU_TXT,
                WHATSAPP=WHATSAPP, EMAIL=EMAIL, SMS_BODY=SMS_BODY_L[lang], SITE=SITE)
     text = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: I[m.group(1)], text)
+    text = re.sub(r"\{\{client:([\w-]+)\}\}", lambda m: (ROOT / "assets" / "clients" / f"{m.group(1)}.svg").read_text(encoding="utf-8").strip(), text)
     return re.sub(r"\{\{(\w+)\}\}", lambda m: ctx[m.group(1)], text)
 
 def relativize(html, depth):
