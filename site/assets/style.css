@@ -423,12 +423,18 @@ form.card-form{background:#fff;border:1px solid var(--line);border-radius:24px;p
 @media (max-width:860px){.calc,.plans{grid-template-columns:1fr}.hero-visual{max-width:340px;margin-top:10px}}
 @media (max-width:560px){.sectors,.steps-4,.trust,.zone-4,.grid-3{grid-template-columns:1fr}.sector-main img{height:220px}.sms-card{max-width:220px;font-size:.82rem}.sms-card.sms-1{left:-6px;top:20px}.sms-card.sms-2{right:-6px;bottom:24px}}
 
-/* Bande de références */
-.logos{background:#fff;border-bottom:1px solid var(--line);padding:26px 0}
-.logos .container{display:flex;align-items:center;gap:20px 40px;flex-wrap:wrap;justify-content:center}
-.logos span{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
-.logo-row{display:flex;align-items:center;gap:20px 48px;flex-wrap:wrap;justify-content:center}
-.client{display:flex;align-items:center;color:var(--navy);opacity:.75;transition:opacity .2s}
+/* Bande de références défilante */
+.logos{background:#fff;border-bottom:1px solid var(--line);padding:18px 0 20px;overflow:hidden}
+.logos-title{display:block;text-align:center;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:12px}
+.marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;align-items:center;gap:72px;width:max-content;animation:defile 32s linear infinite;padding-right:72px}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.client{display:flex;align-items:center;color:var(--navy);opacity:.8;transition:opacity .2s;flex:none}
 .client:hover{opacity:1}
-.client svg{height:46px;width:auto}
-.client-norvy svg{height:36px}
+.client svg{height:44px;width:auto}
+.client-norvy svg{height:34px}
+.client-losch svg{height:30px}
+@media (prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:24px 48px;padding:0 20px}.track [aria-hidden="true"]{display:none}}
+@media (max-width:560px){.track{gap:48px;padding-right:48px;animation-duration:24s}.client svg{height:36px}.client-losch svg{height:24px}.client-norvy svg{height:28px}}
+@media (max-width:560px){.topbar .container{flex-wrap:nowrap;font-size:.76rem;gap:8px}}
