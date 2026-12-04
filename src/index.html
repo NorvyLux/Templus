@@ -26,27 +26,27 @@
 </section>
 
 <!-- ============ HERO B2B ============ -->
-<section class="hero hero-b2b">
-  <div class="container">
-    <div>
+<section class="hero hero-full motif">
+  <div class="hero-bg" aria-hidden="true"><img src="/assets/img/hero-vehicule.webp" width="1200" height="1274" alt=""></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
       <span class="eyebrow" style="color:#F4C651">Assistant terrain pour les professionnels</span>
-      <h1>Plis, clés, véhicules&nbsp;: <em>on s'en charge.</em></h1>
-      <p class="lead">Templus prend en charge les déplacements qui font perdre du temps à vos équipes&nbsp;: documents à déposer, clés à remettre, véhicules à conduire au garage, courses de bureau. Une demande par SMS, un prix confirmé, c'est fait.</p>
+      <h1>Plis, clés, véhicules.<br><em>On s'en charge.</em></h1>
+      <p class="lead">Les déplacements qui font perdre du temps à vos équipes, confiés en un SMS : documents, remises de clés, véhicules au garage, courses de bureau.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#contact">{{icon:phone}} Planifier un appel</a>
+        <a class="btn btn-primary btn-pulse" href="#contact">{{icon:phone}} Planifier un appel</a>
         <a class="btn btn-ghost" href="sms:{{TEL_LU}}?body=Bonjour%20Templus%2C%20demande%20professionnelle%20%3A%20">{{icon:sms}} Confier une mission</a>
       </div>
       <ul class="badges">
         <li>{{icon:bolt}} Réponse en 5 min</li>
         <li>{{icon:check}} Assistants identifiés</li>
-        <li>{{icon:lock}} Assuré en RC professionnelle</li>
+        <li>{{icon:lock}} Assuré en RC pro</li>
       </ul>
-      <p class="trust-line">Déjà au service de cabinets de conseil et de concessions automobiles au Luxembourg.</p>
     </div>
-    <div class="hero-visual">
-      <figure class="hero-photo"><img src="/assets/img/vehicule.webp" width="800" height="1000" alt="Un assistant Templus prend en charge un véhicule d'entreprise"></figure>
-      <div class="sms-card sms-1"><b>Exemple de demande · 08:02</b>Pouvez-vous convoyer le véhicule de prêt vers notre atelier de Bertrange avant 10h&nbsp;?</div>
-      <div class="sms-card sms-2 them"><b>Templus · 08:06</b>C'est noté ✅ Prise en charge à 9h, prix confirmé ci-dessous.</div>
+    <div class="sms-live" aria-hidden="true">
+      <div class="sl sl-1"><b>Exemple · 08:02</b>Pouvez-vous convoyer le véhicule de prêt vers notre atelier de Bertrange avant 10h ?</div>
+      <div class="sl sl-typing"><i></i><i></i><i></i></div>
+      <div class="sl sl-2"><b>Templus · 08:06</b>C'est noté ✅ Prise en charge à 9h, prix confirmé ci-dessous.</div>
     </div>
   </div>
 </section>
@@ -59,20 +59,17 @@
       <h2>Un assistant terrain adapté à votre métier</h2>
       <p class="lead">Vos équipes restent à leur poste. Nous faisons les allers-retours.</p>
     </div>
-    <div class="sectors">
-      <a class="sector sector-main reveal" href="/vehicules.html">
-        <img src="/assets/img/pneus.webp" width="800" height="1001" loading="lazy" alt="">
-        <div><span class="tag">Service phare</span><h3>Véhicules &amp; flottes</h3><p>Entretien, pneus, contrôle technique, convoyage : vos véhicules vont au garage et reviennent, sans mobiliser vos équipes.</p><span class="more">Découvrir →</span></div>
-      </a>
-      <a class="sector reveal" href="/cabinets.html"><div class="ico">{{icon:file}}</div><h3>Cabinets d'avocats, d'audit &amp; fiduciaires</h3><p>Plis au tribunal et au greffe, documents clients, dépôts urgents, en toute discrétion.</p><span class="more">Découvrir →</span></a>
-      <a class="sector reveal" href="/immobilier.html"><div class="ico">{{icon:key}}</div><h3>Agences immobilières &amp; syndics</h3><p>Remises de clés, accueil d'artisans, affichage en copropriété, dépôt de documents.</p><span class="more">Découvrir →</span></a>
-      <a class="sector reveal" href="/entreprises.html"><div class="ico">{{icon:box}}</div><h3>PME &amp; bureaux</h3><p>Courses de bureau, colis, fournitures, petites urgences et conciergerie pour vos salariés.</p><span class="more">Découvrir →</span></a>
+    <div class="scards">
+      <a class="scard scard-main reveal" href="/vehicules.html"><img src="/assets/img/card-vehicules.webp" width="800" height="600" loading="lazy" alt=""><div class="scard-txt"><span class="tag">Service phare</span><h3>Véhicules &amp; flottes</h3><p>Entretien, pneus, contrôle technique, convoyage : vos véhicules vont au garage et reviennent.</p><span class="more">Découvrir →</span></div></a>
+      <a class="scard reveal" href="/cabinets.html"><img src="/assets/img/card-cabinets.webp" width="800" height="600" loading="lazy" alt=""><div class="scard-txt"><h3>Cabinets d'avocats, d'audit &amp; fiduciaires</h3><p>Plis au tribunal et au greffe, documents clients, dépôts urgents, en toute discrétion.</p><span class="more">Découvrir →</span></div></a>
+      <a class="scard reveal" href="/immobilier.html"><img src="/assets/img/card-immobilier.webp" width="800" height="600" loading="lazy" alt=""><div class="scard-txt"><h3>Agences immobilières &amp; syndics</h3><p>Remises de clés, accueil d'artisans, affichage en copropriété.</p><span class="more">Découvrir →</span></div></a>
+      <a class="scard reveal" href="/entreprises.html"><img src="/assets/img/card-pme.webp" width="800" height="600" loading="lazy" alt=""><div class="scard-txt"><h3>PME &amp; bureaux</h3><p>Courses de bureau, colis, petites urgences, conciergerie salariés.</p><span class="more">Découvrir →</span></div></a>
     </div>
   </div>
 </section>
 
 <!-- ============ VÉHICULES (service phare) ============ -->
-<section class="section services" id="vehicules">
+<section class="section dark motif" id="vehicules">
   <div class="container duo">
     <div class="duo-img reveal">
       <figure><img src="/assets/img/garage.webp" width="603" height="788" loading="lazy" alt="Un mécanicien change la roue d'une voiture au garage"><figcaption>Votre véhicule au garage…</figcaption></figure>
@@ -135,7 +132,7 @@
 </section>
 
 <!-- ============ FORMULES ============ -->
-<section class="section" id="formules">
+<section class="section services" id="formules">
   <div class="container">
     <div class="center reveal">
       <span class="eyebrow">Formules</span>
@@ -164,7 +161,7 @@
 </section>
 
 <!-- ============ CONFIANCE ============ -->
-<section class="section terrain" id="confiance">
+<section class="section terrain motif" id="confiance">
   <div class="container">
     <div class="center reveal">
       <span class="eyebrow">Confiance</span>

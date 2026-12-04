@@ -53,7 +53,7 @@ T = {
    legal="Mentions légales", privacy="Confidentialité", cookies="Cookies", call="Appeler",
    cookie_txt="Nous utilisons un outil de mesure d'audience (Google Analytics) uniquement si vous l'acceptez. Vous pouvez changer d'avis à tout moment.",
    more="En savoir plus", accept="Accepter", refuse="Refuser", aut="Aut. d'établissement n°", vat="TVA",
-   other_lang="EN", other_label="English version"),
+   other_lang="EN", other_label="English version", slogan="Votre super assistant,<br>à un SMS près.", zones_label="Zones d'intervention", border="Frontière"),
  "en": dict(locale="en_GB", skip="Skip to content", hours="7am – 8pm · Metz · Thionville · Luxembourg",
    home_label="Templus, back to home", menu="Open menu", nav_label="Main navigation",
    nav=[("#vehicles","Vehicles"),("#sectors","Sectors"),("#how","How it works"),("#plans","Plans"),("personal.html","Personal")],
@@ -63,7 +63,7 @@ T = {
    legal="Legal notice", privacy="Privacy", cookies="Cookies", call="Call",
    cookie_txt="We only use an audience measurement tool (Google Analytics) if you agree. You can change your mind at any time.",
    more="Learn more", accept="Accept", refuse="Decline", aut="Business permit no.", vat="VAT",
-   other_lang="FR", other_label="Version française"),
+   other_lang="FR", other_label="Version française", slogan="Your super assistant,<br>one text away.", zones_label="Areas we cover", border="Border"),
 }
 
 def head(lang, title, desc, path, alt, extra=""):
@@ -118,7 +118,22 @@ def foot(lang):
     legal = "/mentions-legales.html"; priv = "/confidentialite.html"
     links = "\n".join(f'        <li><a href="{h if h.startswith("/") else p + h}">{l}</a></li>' for h, l in t["links"])
     return f"""</main>
-<footer class="footer"><div class="container">
+<footer class="footer motif"><div class="container">
+  <div class="foot-top">
+    <p class="foot-slogan">{t['slogan']}</p>
+    <div class="foot-map"><span>{t['zones_label']}</span>
+      <svg class="zone-map" viewBox="0 0 260 200" role="img" aria-label="{t['zones_label']} : Luxembourg, Thionville, Metz">
+        <path d="M10 70 C70 60 120 84 250 66" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+        <text x="250" y="58" text-anchor="end" font-size="10" fill="rgba(255,255,255,.55)">LU</text><text x="250" y="86" text-anchor="end" font-size="10" fill="rgba(255,255,255,.55)">FR</text>
+        <path d="M112 34 C118 70 96 100 104 118 C112 140 132 150 128 176" stroke="#F4C651" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="1 7"/>
+        <g font-family="Plus Jakarta Sans,Arial,sans-serif" font-weight="700" font-size="14" fill="#fff">
+          <circle cx="112" cy="34" r="8" fill="#F4C651"/><circle cx="112" cy="34" r="15" fill="none" stroke="#F4C651" stroke-opacity=".4" stroke-width="2"/><text x="132" y="39">Luxembourg</text>
+          <circle cx="104" cy="118" r="7" fill="#F4C651"/><text x="122" y="123">Thionville</text>
+          <circle cx="128" cy="176" r="7" fill="#F4C651"/><text x="146" y="181">Metz</text>
+        </g>
+      </svg>
+    </div>
+  </div>
   <div class="foot-grid">
     <div>
       <a class="logo" href="{p}" aria-label="Templus">{LOGO}</a>

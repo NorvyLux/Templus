@@ -26,27 +26,27 @@
 </section>
 
 <!-- ============ HERO B2B ============ -->
-<section class="hero hero-b2b">
-  <div class="container">
-    <div>
+<section class="hero hero-full motif">
+  <div class="hero-bg" aria-hidden="true"><img src="/assets/img/hero-vehicule.webp" width="1200" height="1274" alt=""></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
       <span class="eyebrow" style="color:#F4C651">On-the-ground assistant for businesses</span>
-      <h1>Documents, keys, vehicles: <em>we handle it.</em></h1>
-      <p class="lead">Templus takes care of the runs that eat up your team's time: documents to deliver, keys to hand over, vehicles to take to the garage, office errands. One text, a confirmed price, done.</p>
+      <h1>Documents, keys, vehicles.<br><em>We handle it.</em></h1>
+      <p class="lead">The runs that eat up your team's time, handed over in one text: documents, key handovers, vehicles to the garage, office errands.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#contact">{{icon:phone}} Book a call</a>
+        <a class="btn btn-primary btn-pulse" href="#contact">{{icon:phone}} Book a call</a>
         <a class="btn btn-ghost" href="sms:{{TEL_LU}}?body=Hello%20Templus%2C%20business%20request%3A%20">{{icon:sms}} Send a mission</a>
       </div>
       <ul class="badges">
         <li>{{icon:bolt}} Reply within 5 min</li>
         <li>{{icon:check}} Identifiable assistants</li>
-        <li>{{icon:lock}} Professional liability insured</li>
+        <li>{{icon:lock}} Liability insured</li>
       </ul>
-      <p class="trust-line">Already working with consulting firms and car dealerships in Luxembourg.</p>
     </div>
-    <div class="hero-visual">
-      <figure class="hero-photo"><img src="/assets/img/vehicule.webp" width="800" height="1000" alt="A Templus assistant collecting a company vehicle"></figure>
-      <div class="sms-card sms-1"><b>Example request · 08:02</b>Could you move the courtesy car to our Bertrange workshop before 10am?</div>
-      <div class="sms-card sms-2 them"><b>Templus · 08:06</b>Noted ✅ Pick-up at 9am, price confirmed below.</div>
+    <div class="sms-live" aria-hidden="true">
+      <div class="sl sl-1"><b>Example · 08:02</b>Could you move the courtesy car to our Bertrange workshop before 10am?</div>
+      <div class="sl sl-typing"><i></i><i></i><i></i></div>
+      <div class="sl sl-2"><b>Templus · 08:06</b>Noted ✅ Pick-up at 9am, price confirmed below.</div>
     </div>
   </div>
 </section>
@@ -59,20 +59,17 @@
       <h2>An on-the-ground assistant that fits your business</h2>
       <p class="lead">Your team stays at their desks. We do the running around.</p>
     </div>
-    <div class="sectors">
-      <a class="sector sector-main reveal" href="#vehicles">
-        <img src="/assets/img/pneus.webp" width="800" height="1001" loading="lazy" alt="">
-        <div><span class="tag">Flagship service</span><h3>Vehicles &amp; fleets</h3><p>Servicing, tyres, inspections, transfers: your vehicles go to the garage and come back, without tying up your staff.</p><span class="more">Learn more →</span></div>
-      </a>
-      <a class="sector reveal" href="#contact"><div class="ico">{{icon:file}}</div><h3>Law, audit &amp; fiduciary firms</h3><p>Court and registry filings, client documents, urgent deliveries, handled with discretion.</p><span class="more">Talk to us →</span></a>
-      <a class="sector reveal" href="#contact"><div class="ico">{{icon:key}}</div><h3>Real estate agencies &amp; property managers</h3><p>Key handovers, letting in tradespeople, notices in common areas, document drop-offs.</p><span class="more">Talk to us →</span></a>
-      <a class="sector reveal" href="#contact"><div class="ico">{{icon:box}}</div><h3>SMEs &amp; offices</h3><p>Office errands, parcels, supplies, small emergencies and concierge services for your staff.</p><span class="more">Talk to us →</span></a>
+    <div class="scards">
+      <a class="scard scard-main reveal" href="#vehicles"><img src="/assets/img/card-vehicules.webp" width="800" height="600" loading="lazy" alt=""><div class="scard-txt"><span class="tag">Flagship service</span><h3>Vehicles &amp; fleets</h3><p>Servicing, tyres, inspections, transfers: your vehicles go to the garage and come back.</p><span class="more">Learn more →</span></div></a>
+      <a class="scard reveal" href="#contact"><img src="/assets/img/card-cabinets.webp" width="800" height="600" loading="lazy" alt=""><div class="scard-txt"><h3>Law, audit &amp; fiduciary firms</h3><p>Court and registry filings, client documents, urgent deliveries, with discretion.</p><span class="more">Talk to us →</span></div></a>
+      <a class="scard reveal" href="#contact"><img src="/assets/img/card-immobilier.webp" width="800" height="600" loading="lazy" alt=""><div class="scard-txt"><h3>Real estate &amp; property managers</h3><p>Key handovers, letting in tradespeople, notices in common areas.</p><span class="more">Talk to us →</span></div></a>
+      <a class="scard reveal" href="#contact"><img src="/assets/img/card-pme.webp" width="800" height="600" loading="lazy" alt=""><div class="scard-txt"><h3>SMEs &amp; offices</h3><p>Office errands, parcels, small emergencies, staff concierge.</p><span class="more">Talk to us →</span></div></a>
     </div>
   </div>
 </section>
 
 <!-- ============ VEHICLES ============ -->
-<section class="section services" id="vehicles">
+<section class="section dark motif" id="vehicles">
   <div class="container duo">
     <div class="duo-img reveal">
       <figure><img src="/assets/img/garage.webp" width="603" height="788" loading="lazy" alt="A mechanic changing a car wheel at a garage"><figcaption>Your vehicle at the garage…</figcaption></figure>
@@ -136,7 +133,7 @@
 </section>
 
 <!-- ============ PLANS ============ -->
-<section class="section" id="plans">
+<section class="section services" id="plans">
   <div class="container">
     <div class="center reveal">
       <span class="eyebrow">Plans</span>
@@ -165,7 +162,7 @@
 </section>
 
 <!-- ============ TRUST ============ -->
-<section class="section terrain" id="trust">
+<section class="section terrain motif" id="trust">
   <div class="container">
     <div class="center reveal">
       <span class="eyebrow">Trust</span>
