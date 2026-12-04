@@ -91,6 +91,10 @@ def head(lang, title, desc, path, alt, extra=""):
 <meta property="og:image" content="{SITE}/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#173B4E">
+<script>/* Toujours ouvrir en haut de page (sauf lien vers une section) */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+addEventListener("pageshow", function () {{ if (!location.hash) scrollTo(0, 0); }});
+</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet">
