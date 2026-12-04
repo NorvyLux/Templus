@@ -46,8 +46,9 @@ LOGO = '<svg viewBox="0 0 150 58" role="img" aria-label="Templus, super assistan
 T = {
  "fr": dict(locale="fr_FR", skip="Aller au contenu", hours="7h – 20h · Metz · Thionville · Luxembourg",
    home_label="Templus, retour à l'accueil", menu="Ouvrir le menu", nav_label="Navigation principale",
-   nav=[("#comment","Comment ça marche"),("#services","Services"),("#tarifs","Tarifs"),("entreprises.html","Entreprises"),("#faq","FAQ"),("recrutement.html","Recrutement")],
-   send="Envoyer un SMS", tagline="Votre super assistant par SMS à Metz, Thionville et Luxembourg. Une demande, un SMS, on s'occupe du reste.",
+   nav=[("vehicules.html","Véhicules"),("#secteurs","Secteurs"),("#fonctionnement","Fonctionnement"),("#formules","Formules"),("particuliers.html","Particuliers")],
+   send="Planifier un appel", tagline="L'assistant terrain des professionnels à Luxembourg, Metz et Thionville : plis, clés, véhicules et courses de bureau, à un SMS près.",
+   links_title="Templus", links=[("vehicules.html","Véhicules & flottes"),("cabinets.html","Cabinets & fiduciaires"),("immobilier.html","Immobilier & syndics"),("entreprises.html","PME & bureaux"),("particuliers.html","Particuliers"),("recrutement.html","Recrutement")],
    write="Nous écrire", fr="En France", lu="Au Luxembourg", rights="Tous droits réservés.",
    legal="Mentions légales", privacy="Confidentialité", cookies="Cookies", call="Appeler",
    cookie_txt="Nous utilisons un outil de mesure d'audience (Google Analytics) uniquement si vous l'acceptez. Vous pouvez changer d'avis à tout moment.",
@@ -55,8 +56,9 @@ T = {
    other_lang="EN", other_label="English version"),
  "en": dict(locale="en_GB", skip="Skip to content", hours="7am – 8pm · Metz · Thionville · Luxembourg",
    home_label="Templus, back to home", menu="Open menu", nav_label="Main navigation",
-   nav=[("#how","How it works"),("#services","Services"),("#pricing","Pricing"),("business.html","Business"),("#faq","FAQ")],
-   send="Send a text", tagline="Your personal assistant by text message in Metz, Thionville and Luxembourg. One request, one text, we handle the rest.",
+   nav=[("#vehicles","Vehicles"),("#sectors","Sectors"),("#how","How it works"),("#plans","Plans"),("personal.html","Personal")],
+   send="Book a call", tagline="The on-the-ground assistant for businesses in Luxembourg, Metz and Thionville: documents, keys, vehicles and office errands, one text away.",
+   links_title="Templus", links=[("#vehicles","Vehicles & fleets"),("#sectors","Sectors"),("#plans","Plans"),("personal.html","Personal customers"),("/","Version française")],
    write="Contact us", fr="In France", lu="In Luxembourg", rights="All rights reserved.",
    legal="Legal notice", privacy="Privacy", cookies="Cookies", call="Call",
    cookie_txt="We only use an audience measurement tool (Google Analytics) if you agree. You can change your mind at any time.",
@@ -105,7 +107,7 @@ def head(lang, title, desc, path, alt, extra=""):
   <button class="burger" aria-label="{t['menu']}" aria-expanded="false" aria-controls="nav">{I['menu']}</button>
   <nav class="nav" id="nav" aria-label="{t['nav_label']}">
 {nav}
-    <a class="btn btn-primary" href="sms:{TEL_FR}{SMS_BODY_L[lang]}">{I['sms']} {t['send']}</a>
+    <a class="btn btn-primary" href="{p}#contact">{I['phone']} {t['send']}</a>
   </nav>
 </div></header>
 <main id="main">
@@ -114,6 +116,7 @@ def head(lang, title, desc, path, alt, extra=""):
 def foot(lang):
     t = T[lang]; p = "/" if lang == "fr" else "/en/"
     legal = "/mentions-legales.html"; priv = "/confidentialite.html"
+    links = "\n".join(f'        <li><a href="{h if h.startswith("/") else p + h}">{l}</a></li>' for h, l in t["links"])
     return f"""</main>
 <footer class="footer"><div class="container">
   <div class="foot-grid">
@@ -133,6 +136,12 @@ def foot(lang):
         <li>🇱🇺 <a href="sms:{TEL_LU}{SMS_BODY_L[lang]}">{TEL_LU_TXT}</a></li>
         <li><a href="https://wa.me/{WHATSAPP}" rel="noopener" target="_blank">WhatsApp</a></li>
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>{t['links_title']}</h4>
+      <ul>
+{links}
       </ul>
     </div>
     <div class="entity">
@@ -174,18 +183,26 @@ SMS_BODY_L = {"fr": SMS_BODY, "en": "?body=Hello%20Templus%2C%20"}
 
 # fichier source, chemin publié, langue, titre, description, page équivalente dans l'autre langue
 PAGES = [
- ("index.html", "/", "fr", "Templus — Conciergerie par SMS à Metz, Thionville et Luxembourg",
-  "Courses, garage, pressing, colis… Envoyez un SMS à Templus, un opérateur vous répond en 5 minutes. Sans inscription ni abonnement, paiement sécurisé. Metz, Thionville, Luxembourg.", "/en/"),
- ("entreprises.html", "/entreprises.html", "fr", "Conciergerie d'entreprise — Templus",
-  "Conciergerie pour vos salariés, courses et courses de bureau, véhicules de service, remises de clés : Templus accompagne les entreprises de Metz, Thionville et Luxembourg.", "/en/business.html"),
- ("recrutement.html", "/recrutement.html", "fr", "Recrutement — Templus", "Rejoignez Templus, la conciergerie par SMS du Grand Est et du Luxembourg : opérateur / livreur.", None),
+ ("index.html", "/", "fr", "Templus — Assistant terrain pour les professionnels | Luxembourg, Metz, Thionville",
+  "Plis et documents, remises de clés, véhicules au garage, courses de bureau : Templus prend en charge les déplacements de vos équipes. Une demande par SMS, un prix confirmé. Luxembourg, Metz, Thionville.", "/en/"),
+ ("vehicules.html", "/vehicules.html", "fr", "Prise en charge de véhicules d'entreprise — Templus",
+  "Entretien, pneus, contrôle technique, convoyage : Templus conduit vos véhicules d'entreprise au garage et vous les ramène. Luxembourg, Metz, Thionville.", "/en/#vehicles"),
+ ("cabinets.html", "/cabinets.html", "fr", "Coursier et assistant terrain pour cabinets et fiduciaires — Templus",
+  "Dépôt de plis au tribunal et au greffe, documents clients, courses de bureau : Templus accompagne les cabinets d'avocats, d'audit et les fiduciaires.", "/en/#sectors"),
+ ("immobilier.html", "/immobilier.html", "fr", "Remise de clés et assistance terrain pour agences et syndics — Templus",
+  "Remises de clés, accueil d'artisans, affichage en copropriété, dépôt de documents : Templus épaule les agences immobilières et les syndics.", "/en/#sectors"),
+ ("entreprises.html", "/entreprises.html", "fr", "Assistant terrain pour PME et bureaux — Templus",
+  "Courses de bureau, colis, fournitures, petites urgences et conciergerie pour vos salariés : Templus libère vos équipes à Luxembourg, Metz et Thionville.", "/en/#sectors"),
+ ("particuliers.html", "/particuliers.html", "fr", "Templus pour les particuliers — Conciergerie par SMS",
+  "Courses, garage, pressing, colis… Envoyez un SMS à Templus, un opérateur vous répond en 5 minutes. Sans inscription ni abonnement, paiement sécurisé.", "/en/personal.html"),
+ ("recrutement.html", "/recrutement.html", "fr", "Recrutement — Templus", "Rejoignez Templus, l'assistant terrain du Grand Est et du Luxembourg : opérateur / livreur.", None),
  ("mentions-legales.html", "/mentions-legales.html", "fr", "Mentions légales — Templus", "Mentions légales du site templus.co (Templus France et Templus Luxembourg).", None),
  ("confidentialite.html", "/confidentialite.html", "fr", "Politique de confidentialité — Templus", "Comment Templus collecte et protège vos données personnelles.", None),
  ("404.html", "/404.html", "fr", "Page introuvable — Templus", "Cette page n'existe pas.", None),
- ("en/index.html", "/en/", "en", "Templus — Personal assistant by text message in Metz, Thionville & Luxembourg",
-  "Groceries, car servicing, dry cleaning, parcels… Text Templus and an operator replies within 5 minutes with a price. No sign-up, no subscription, secure payment.", "/"),
- ("en/business.html", "/en/business.html", "en", "Corporate concierge — Templus",
-  "Concierge services for your employees, office errands, company vehicles and key handovers in Metz, Thionville and Luxembourg.", "/entreprises.html"),
+ ("en/index.html", "/en/", "en", "Templus — On-the-ground assistant for businesses | Luxembourg, Metz, Thionville",
+  "Documents, key handovers, vehicles to the garage, office errands: Templus handles your team's runs. One text, a confirmed price. Luxembourg, Metz, Thionville.", "/"),
+ ("en/personal.html", "/en/personal.html", "en", "Templus for individuals — Concierge by text",
+  "Groceries, car servicing, dry cleaning, parcels… Text Templus and an operator replies within 5 minutes with a price. No sign-up, no subscription.", "/particuliers.html"),
 ]
 
 def render(text, lang="fr"):

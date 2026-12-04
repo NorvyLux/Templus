@@ -9,7 +9,7 @@
   // ---- Contenus (FR / EN) -----------------------------------------------
   const EN = document.documentElement.lang === "en";
   const L = EN ? {
-    fab: "Need a hand?", title: "Templus assistant", sub: "Prepare your request in 30 s",
+    fab: "A mission for us?", title: "Templus assistant", sub: "Prepare your request in 30 s",
     restart: "Start again", close: "Close", hello: "Hi 👋 I'm the Templus assistant.<br>How can I help?",
     request: "📝 Make a request", price: "💶 How much is it?", zones: "📍 Where do you operate?", hours: "🕖 Opening hours",
     pay: "🔒 Payment", signup: "❓ Do I need to sign up?", another: "Another question", listen: "Go ahead:",
@@ -17,9 +17,11 @@
     details: "Add a few details if you like (optional).", detailsLabel: "Details", skip: "Skip", next: "Continue →",
     ready: "Perfect! Here is your request, ready to send:", reply: "An operator will reply within about 5 minutes with a price.",
     sms: "Send by text", wa: "Send by WhatsApp", copy: "Copy text", copied: "Copied ✓", nocopy: "Copy not available", again: "New request",
-    hello_msg: "Hello Templus, ", in: " in ", otherCity: "Other city"
+    hello_msg: "Hello Templus, ", in: " in ", otherCity: "Other city",
+    pro: "🏢 Business request", perso: "🙋 Personal request", proWhat: "Sure! What kind of mission?", proHello: "Hello Templus (business request), ",
+    proDetails: "Add your company name and a few details (optional)."
   } : {
-    fab: "Besoin d'un coup de main ?", title: "Assistant Templus", sub: "Préparez votre demande en 30 s",
+    fab: "Une mission à nous confier\u00a0?", title: "Assistant Templus", sub: "Préparez votre demande en 30 s",
     restart: "Recommencer", close: "Fermer", hello: "Bonjour 👋 Je suis l'assistant Templus.<br>Que puis-je faire pour vous&nbsp;?",
     request: "📝 Faire une demande", price: "💶 Combien ça coûte ?", zones: "📍 Où intervenez-vous ?", hours: "🕖 Vos horaires",
     pay: "🔒 Le paiement", signup: "❓ Faut-il s'inscrire ?", another: "Une autre question", listen: "Je vous écoute :",
@@ -27,8 +29,24 @@
     details: "Ajoutez quelques précisions si vous le souhaitez (facultatif).", detailsLabel: "Précisions", skip: "Passer", next: "Continuer →",
     ready: "Parfait&nbsp;! Voici votre demande, prête à envoyer&nbsp;:", reply: "Un opérateur vous répond en 5 minutes environ avec un prix.",
     sms: "Envoyer par SMS", wa: "Envoyer par WhatsApp", copy: "Copier le texte", copied: "Copié ✓", nocopy: "Copie impossible", again: "Nouvelle demande",
-    hello_msg: "Bonjour Templus, ", in: " à ", otherCity: "Autre ville"
+    hello_msg: "Bonjour Templus, ", in: " à ", otherCity: "Autre ville",
+    pro: "🏢 Demande professionnelle", perso: "🙋 Demande personnelle", proWhat: "Très bien&nbsp;! Quel type de mission&nbsp;?", proHello: "Bonjour Templus (demande professionnelle), ",
+    proDetails: "Indiquez le nom de votre entreprise et quelques précisions (facultatif)."
   };
+  const SERVICES_PRO = EN ? [
+    { id: "vehicule", label: "🚗 Vehicle (garage, tyres, inspection)", ask: "we need a vehicle taken care of" },
+    { id: "docs", label: "📄 Documents & mail", ask: "we need documents delivered or collected" },
+    { id: "cles", label: "🔑 Key handover", ask: "we need a key handover" },
+    { id: "bureau", label: "📦 Office errands & parcels", ask: "we need an office errand" },
+    { id: "autre", label: "✨ Other mission", ask: "we have a mission for you" }
+  ] : [
+    { id: "vehicule", label: "🚗 Véhicule (garage, pneus, CT)", ask: "nous avons besoin d'une prise en charge de véhicule" },
+    { id: "docs", label: "📄 Plis & documents", ask: "nous avons un pli ou des documents à déposer ou récupérer" },
+    { id: "cles", label: "🔑 Remise de clés", ask: "nous avons besoin d'une remise de clés" },
+    { id: "bureau", label: "📦 Courses & colis de bureau", ask: "nous avons besoin d'une course pour le bureau" },
+    { id: "autre", label: "✨ Autre mission", ask: "nous avons une mission à vous confier" }
+  ];
+  const HINTS_PRO = EN ? "E.g. company, address, deadline, contact on site…" : "Ex. : entreprise, adresse, délai, contact sur place…";
   const SERVICES = EN ? [
     { id: "courses", label: "🛒 Groceries & delivery", ask: "I need groceries or a delivery" },
     { id: "vehicule", label: "🚗 Car servicing", ask: "I need my car serviced" },
@@ -148,22 +166,33 @@
   }
   function menu() {
     choices([
-      { label: L.request, value: "demande", primary: true },
+      { label: L.pro, value: "pro", primary: true },
+      { label: L.perso, value: "demande" },
       { label: L.price, value: "prix" },
       { label: L.zones, value: "zones" },
       { label: L.hours, value: "horaires" },
       { label: L.pay, value: "paiement" },
       { label: L.signup, value: "inscription" }
-    ], v => v === "demande" ? askService() : answer(v));
+    ], v => v === "pro" ? askPro() : v === "demande" ? askService() : answer(v));
   }
   async function answer(key) {
     await bot(FAQ[key]);
     choices([
-      { label: L.request, value: "demande", primary: true },
+      { label: L.pro, value: "pro", primary: true },
+      { label: L.perso, value: "demande" },
       { label: L.another, value: "menu" }
-    ], v => v === "demande" ? askService() : (bot(L.listen).then(menu)));
+    ], v => v === "pro" ? askPro() : v === "demande" ? askService() : (bot(L.listen).then(menu)));
+  }
+  async function askPro() {
+    state.pro = true;
+    await bot(L.proWhat);
+    choices(SERVICES_PRO.map(s => ({ label: s.label, value: s.id })), id => {
+      state.service = SERVICES_PRO.find(s => s.id === id);
+      askVille();
+    });
   }
   async function askService() {
+    state.pro = false;
     await bot(L.what);
     choices(SERVICES.map(s => ({ label: s.label, value: s.id })), id => {
       state.service = SERVICES.find(s => s.id === id);
@@ -179,11 +208,11 @@
     choices(QUAND, v => { state.quand = v; askDetails(); });
   }
   async function askDetails() {
-    await bot(L.details);
+    await bot(state.pro ? L.proDetails : L.details);
     actions.innerHTML = `
       <form class="tp-form">
         <label class="tp-sr" for="tp-details">${L.detailsLabel}</label>
-        <textarea id="tp-details" rows="2" maxlength="400" placeholder="${esc(HINTS[state.service.id])}"></textarea>
+        <textarea id="tp-details" rows="2" maxlength="400" placeholder="${esc(state.pro ? HINTS_PRO : HINTS[state.service.id])}"></textarea>
         <div class="tp-row">
           <button type="button" class="tp-choice tp-skip">${L.skip}</button>
           <button type="submit" class="tp-choice tp-primary">${L.next}</button>
@@ -199,7 +228,7 @@
     ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
   }
   function message() {
-    let m = L.hello_msg + state.service.ask;
+    let m = (state.pro ? L.proHello : L.hello_msg) + state.service.ask;
     if (state.ville !== L.otherCity) m += L.in + state.ville;
     m += `, ${state.quand.toLowerCase()}.`;
     if (state.details) m += ` ${state.details}`;
@@ -229,7 +258,7 @@
       catch (e) { copy.textContent = L.nocopy; }
     });
     actions.querySelectorAll(".tp-btn").forEach(a => a.addEventListener("click", () => {
-      if (window.gtag) gtag("event", "chat_envoi", { canal: a.classList.contains("tp-btn-wa") ? "whatsapp" : "sms", service: state.service.id, ville: state.ville });
+      if (window.gtag) gtag("event", "chat_envoi", { canal: a.classList.contains("tp-btn-wa") ? "whatsapp" : "sms", service: state.service.id, ville: state.ville, pro: !!state.pro });
     }));
   }
 

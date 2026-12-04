@@ -9,8 +9,9 @@ RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://templus.co%{REQUEST_URI} [L,R=301]
 
 # Redirections des anciennes pages WordPress (préserve le référencement)
-RewriteRule ^about/?$                       /#services                [R=301,L,NE]
-RewriteRule ^services/?$                    /#services                [R=301,L,NE]
+RewriteRule ^about/?$                       /particuliers.html#services [R=301,L,NE]
+RewriteRule ^services/?$                    /particuliers.html#services [R=301,L,NE]
+RewriteRule ^en/business\.html$             /en/                      [R=301,L]
 RewriteRule ^faq/?$                         /#faq                     [R=301,L,NE]
 RewriteRule ^contact-us/?$                  /#contact                 [R=301,L,NE]
 RewriteRule ^recrutement/?$                 /recrutement.html         [R=301,L]

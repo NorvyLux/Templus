@@ -48,6 +48,25 @@ const GA_ID = "";
     }), { threshold: .35 }).observe(v);
   });
 
+  // Calculateur de temps gagné
+  const ct = document.getElementById("c-trips");
+  if (ct) {
+    const EN = document.documentElement.lang === "en";
+    const $ = id => document.getElementById(id);
+    const fmt = n => Math.round(n).toLocaleString(EN ? "en-GB" : "fr-FR");
+    const calc = () => {
+      const trips = +ct.value, min = +$("c-min").value, rate = +$("c-rate").value;
+      const hours = trips * 52 / 12 * min / 60;
+      $("o-trips").textContent = trips;
+      $("o-min").textContent = min >= 60 ? (Math.floor(min / 60) + " h" + (min % 60 ? " " + (min % 60) : "")) : min + " min";
+      $("o-rate").textContent = EN ? "€" + rate : rate + " €";
+      $("r-hours").textContent = fmt(hours) + " h";
+      $("r-cost").textContent = EN ? "€" + fmt(hours * rate) : fmt(hours * rate) + " €";
+    };
+    ["c-trips", "c-min", "c-rate"].forEach(id => $(id).addEventListener("input", calc));
+    calc();
+  }
+
   // Année du pied de page
   document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
 

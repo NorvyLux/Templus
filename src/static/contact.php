@@ -25,8 +25,10 @@ $consent = !empty($_POST['consent']);
 $company = $clean($_POST['company'] ?? '');
 $size    = $clean($_POST['size'] ?? '');
 $needs   = array_map($clean, (array)($_POST['needs'] ?? []));
+$sector  = $clean($_POST['sector'] ?? '');
+$slot    = $clean($_POST['slot'] ?? '');
 
-if ($name === '' || !$email || $message === '') out(false, tr('Merci de remplir les champs obligatoires.', 'Please fill in the required fields.'), 422);
+if ($name === '' || !$email || ($message === '' && $phone === '')) out(false, tr('Merci de remplir les champs obligatoires.', 'Please fill in the required fields.'), 422);
 if (!$consent) out(false, tr('Merci de cocher la case de consentement.', 'Please tick the consent box.'), 422);
 if (mb_strlen($message) > 5000) out(false, 'Votre message est trop long.', 422);
 
@@ -40,6 +42,8 @@ $body .= "Objet : $subject\nNom : $name\nE-mail : $email\nTéléphone : $phone\n
 if ($company !== '') $body .= "Société : $company\n";
 if ($size !== '')    $body .= "Effectif : $size\n";
 if ($needs)          $body .= "Besoins : " . implode(', ', $needs) . "\n";
+if ($sector !== '')  $body .= "Secteur : $sector\n";
+if ($slot !== '')    $body .= "Créneau de rappel : $slot\n";
 $body .= "\n$message\n";
 
 $boundary = md5(uniqid('', true));

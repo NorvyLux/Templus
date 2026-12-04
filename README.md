@@ -1,6 +1,6 @@
 # Templus — site templus.co
 
-Site vitrine de Templus, conciergerie par SMS (Metz, Thionville, Luxembourg). Site statique + `contact.php`, prévu pour l'hébergement OVH.
+Site de Templus, assistant terrain pour les professionnels (véhicules, plis, clés, courses de bureau) avec une offre particuliers, à Luxembourg, Metz et Thionville. Site statique + `contact.php`, prévu pour l'hébergement OVH.
 
 ## Organisation
 
