@@ -21,6 +21,20 @@ const GA_ID = "";
     }));
   }
 
+  // Liens vers une section de la même page : défilement sans ajouter #section à l'adresse
+  // (sinon un rechargement ramène à cette section, souvent en bas de page)
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href*="#"]');
+    if (!a || a.hasAttribute("data-open-chat")) return;
+    const url = new URL(a.href, location.href);
+    if (url.pathname !== location.pathname || url.search !== location.search || url.hash.length < 2) return;
+    const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (el.id === "main") el.setAttribute("tabindex", "-1"), el.focus({ preventScroll: true });
+  });
+
   // Ombre de l'en-tête au défilement
   const header = document.querySelector(".header");
   const onScroll = () => header && header.classList.toggle("scrolled", window.scrollY > 10);
